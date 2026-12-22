@@ -420,33 +420,152 @@ ul {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(255, 255, 255, 0.98);
-    z-index: 999;
+    background: #f4f5f6;
+    z-index: 1001;
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 2rem;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
 }
 
 .nav-mobile.open {
     display: flex;
 }
 
-.nav-mobile .nav-link {
-    font-size: 1.5rem;
-    font-family: var(--font-heading);
-    font-weight: 700;
+/* Top bar: logo + current page block */
+.mnav-top {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: stretch;
+    min-height: 72px;
+    background: var(--color-white);
+    border-bottom: 1px solid var(--color-border);
+    flex-shrink: 0;
+}
+
+.mnav-logo {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 1rem 0.5rem 1.5rem;
+    flex-shrink: 0;
+}
+
+.mnav-logo img {
+    height: 48px;
+    width: auto;
+}
+
+.mnav-current {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0 1rem 0 1.25rem;
+    background: var(--color-teal-dark);
+    color: var(--color-white);
+}
+
+.mnav-current-label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .nav-mobile-close {
-    position: absolute;
-    top: 2rem;
-    right: 2rem;
+    flex-shrink: 0;
     background: none;
     border: none;
-    color: var(--color-text-primary);
+    color: var(--color-white);
     font-size: 1.5rem;
+    line-height: 1;
+    padding: 0.5rem;
     cursor: pointer;
+}
+
+/* Menu rows */
+.mnav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0.5rem 1.5rem 3rem;
+}
+
+.mnav-item {
+    border-bottom: 1px solid rgba(15, 23, 42, 0.18);
+}
+
+.mnav-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.6rem 0;
+    background: none;
+    border: none;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-align: left;
+    color: var(--color-text-primary);
+    cursor: pointer;
+}
+
+.mnav-row.active {
+    color: var(--color-teal-dark);
+    font-weight: 600;
+}
+
+.mnav-row i {
+    font-size: 0.85rem;
+    transition: transform 0.25s ease;
+}
+
+.mnav-item.open .mnav-row i {
+    transform: rotate(180deg);
+}
+
+/* Sub-menu panel */
+.mnav-sub {
+    display: none;
+    margin-bottom: 1.75rem;
+    background: var(--color-white);
+    border-top: 6px solid var(--color-teal-dark);
+}
+
+.mnav-item.open .mnav-sub {
+    display: block;
+}
+
+.mnav-sub a {
+    display: block;
+    padding: 1.35rem 1rem;
+    text-align: center;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-teal-dark);
+    border-bottom: 1px solid var(--color-border-teal);
+}
+
+.mnav-sub a:last-child {
+    border-bottom: none;
+}
+
+.mnav-sub a:active {
+    background: var(--color-teal-glow);
+}
+
+/* Keep anchored sections clear of the fixed navbar */
+section[id] {
+    scroll-margin-top: var(--nav-height);
 }
 
 /* --- Marquee Band --- */

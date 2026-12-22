@@ -140,13 +140,21 @@
             });
         }
 
+        function setFilter(filter) {
+            const btn = [...filterBtns].find(b => b.getAttribute('data-filter') === filter);
+            if (!btn) return;
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentFilter = filter;
+            updateList();
+        }
+
         filterBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                filterBtns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                currentFilter = btn.getAttribute('data-filter');
-                updateList();
-            });
+            btn.addEventListener('click', () => setFilter(btn.getAttribute('data-filter')));
         });
+
+        // Pre-select a category from ?category=slug (used by the mobile menu)
+        const initialCategory = new URLSearchParams(window.location.search).get('category');
+        if (initialCategory) setFilter(initialCategory);
     </script>
 @endsection

@@ -55,14 +55,69 @@
     </nav>
 
     <!-- MOBILE NAV -->
-    <div class="nav-mobile" id="mobile-nav" role="dialog" aria-modal="true">
-        <button class="nav-mobile-close" id="mobile-close" aria-label="Close menu"><i class="fas fa-times"></i></button>
-        <a href="{{ url('/') }}" class="nav-link {{ Request::is('/') ? 'active' : '' }}" id="mnav-home">Home</a>
-        <a href="{{ url('/about') }}" class="nav-link {{ Request::is('about') ? 'active' : '' }}" id="mnav-about">About</a>
-        <a href="{{ url('/services') }}" class="nav-link {{ Request::is('services') ? 'active' : '' }}" id="mnav-services">Services</a>
-        <a href="{{ url('/projects') }}" class="nav-link {{ Request::is('projects') ? 'active' : '' }}" id="mnav-projects">Projects</a>
-        <a href="{{ url('/contact') }}" class="nav-link {{ Request::is('contact') ? 'active' : '' }}" id="mnav-contact">Contact</a>
-        <a href="{{ url('/contact') }}" class="btn-primary" id="mnav-cta">Get in Touch</a>
+    @php
+        $mnavLabel = match (true) {
+            Request::is('about')      => 'About Us',
+            Request::is('services')   => 'Services',
+            Request::is('projects')   => 'Projects',
+            Request::is('projects/*') => 'Projects / ' . (isset($project) ? $project->title : 'Detail'),
+            Request::is('contact')    => 'Contact',
+            default                   => 'Home',
+        };
+    @endphp
+    <div class="nav-mobile" id="mobile-nav" role="dialog" aria-modal="true" aria-label="Menu">
+        <div class="mnav-top">
+            <a href="{{ url('/') }}" class="mnav-logo"><img src="{{ asset('assets/becs-logo.png') }}" alt="BECS"></a>
+            <div class="mnav-current">
+                <span class="mnav-current-label">{{ $mnavLabel }}</span>
+                <button class="nav-mobile-close" id="mobile-close" aria-label="Close menu"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+
+        <ul class="mnav-list">
+            <li class="mnav-item">
+                <a href="{{ url('/') }}" class="mnav-row {{ Request::is('/') ? 'active' : '' }}" id="mnav-home">Home</a>
+            </li>
+
+            <li class="mnav-item {{ Request::is('about') ? 'open' : '' }}">
+                <button type="button" class="mnav-row mnav-toggle {{ Request::is('about') ? 'active' : '' }}" aria-expanded="{{ Request::is('about') ? 'true' : 'false' }}" id="mnav-about">
+                    About Us <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="mnav-sub">
+                    <a href="{{ url('/about') }}">Overview</a>
+                    <a href="{{ url('/about') }}#profile">Our Profile</a>
+                    <a href="{{ url('/about') }}#values">Our Values</a>
+                </div>
+            </li>
+
+            <li class="mnav-item {{ Request::is('services') ? 'open' : '' }}">
+                <button type="button" class="mnav-row mnav-toggle {{ Request::is('services') ? 'active' : '' }}" aria-expanded="{{ Request::is('services') ? 'true' : 'false' }}" id="mnav-services">
+                    Services <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="mnav-sub">
+                    <a href="{{ url('/services') }}">All Services</a>
+                    @foreach($navServices ?? [] as $navService)
+                        <a href="{{ url('/services') }}#{{ $navService->slug }}">{{ $navService->title }}</a>
+                    @endforeach
+                </div>
+            </li>
+
+            <li class="mnav-item {{ Request::is('projects*') ? 'open' : '' }}">
+                <button type="button" class="mnav-row mnav-toggle {{ Request::is('projects*') ? 'active' : '' }}" aria-expanded="{{ Request::is('projects*') ? 'true' : 'false' }}" id="mnav-projects">
+                    Projects <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="mnav-sub">
+                    <a href="{{ url('/projects') }}">All Projects</a>
+                    @foreach($navCategories ?? [] as $navCat)
+                        <a href="{{ url('/projects') }}?category={{ $navCat->slug }}">{{ $navCat->name }}</a>
+                    @endforeach
+                </div>
+            </li>
+
+            <li class="mnav-item">
+                <a href="{{ url('/contact') }}" class="mnav-row {{ Request::is('contact') ? 'active' : '' }}" id="mnav-contact">Contact</a>
+            </li>
+        </ul>
     </div>
 
     <!-- MAIN CONTENT -->
@@ -135,6 +190,13 @@
         };
         document.getElementById('mobile-close').addEventListener('click', closeMobileNav);
         document.querySelectorAll('#mobile-nav a').forEach(a => a.addEventListener('click', closeMobileNav));
+        document.querySelectorAll('#mobile-nav .mnav-toggle').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const item = btn.closest('.mnav-item');
+                const isOpen = item.classList.toggle('open');
+                btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            });
+        });
 
         // Scroll reveal
         const revealObserver = new IntersectionObserver((entries) => {
