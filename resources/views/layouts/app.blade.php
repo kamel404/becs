@@ -8,6 +8,13 @@
     <meta property="og:title" content="BECS — Bureau of Engineering & Contracting Services">
     <meta property="og:description" content="From Vision to Reality — Delivering World-Class Engineering Solutions.">
     <title>@yield('title', 'BECS — Bureau of Engineering & Contracting Services')</title>
+    <link rel="icon" href="{{ asset('favicon.ico') }}?v=2" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}?v=2">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}?v=2">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('favicon-16x16.png') }}?v=2">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}?v=2">
+    <link rel="manifest" href="{{ asset('site.webmanifest') }}?v=2">
+    <meta name="theme-color" content="#327674">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
