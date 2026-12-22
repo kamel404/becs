@@ -153,15 +153,14 @@
             .projects-grid { grid-template-columns: 1fr 1fr; }
         }
         @media (max-width: 768px) {
-            .projects-grid { grid-template-columns: 1fr; gap: 2rem; }
-        }
-        @media (max-width: 768px) {
             .hero-stats { gap: 1.5rem; }
             .services-grid { grid-template-columns: 1fr; }
-            .project-card:nth-child(n) { grid-column: span 12; }
-            .project-card img, .project-card:nth-child(1) img, .project-card:nth-child(2) img { height: 260px; }
+            .projects { padding: 5rem 0; }
+            .projects-grid { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; max-width: 480px; margin: 0 auto; }
+            .project-img-wrap { height: 240px; }
             .why-grid { grid-template-columns: 1fr; }
-            .projects-header { flex-direction: column; gap: 1.5rem; align-items: flex-start; }
+            .projects-header { flex-direction: column; gap: 1.5rem; align-items: center; text-align: center; margin-bottom: 2.5rem; }
+            .projects-header .section-tag { justify-content: center; }
             .about-features { grid-template-columns: 1fr; }
         }
     </style>

@@ -49,7 +49,7 @@
         @media (max-width: 768px) {
             .portfolio-header { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
             .portfolio-controls { flex-direction: column; align-items: flex-start; gap: 1.25rem; }
-            .portfolio-grid { grid-template-columns: 1fr; }
+            .portfolio-grid { grid-template-columns: minmax(0, 1fr); }
         }
     </style>
 @endsection
