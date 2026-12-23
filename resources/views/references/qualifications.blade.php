@@ -52,8 +52,6 @@
 
     <section class="refs">
         <div class="container">
-            @include('references._tabs')
-
             @if($qualifications->isEmpty())
                 <div class="refs-empty reveal">
                     <i class="fas fa-award"></i>

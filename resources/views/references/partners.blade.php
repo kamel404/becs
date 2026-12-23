@@ -21,12 +21,12 @@
         .partner-name i { font-size: 0.62rem; color: var(--color-teal); opacity: 0; transition: var(--transition); }
         a.partner-card:hover .partner-name i { opacity: 1; }
 
-        .partners-count { margin: -1.5rem 0 1.75rem; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-muted); }
+        .partners-count { margin: 0 0 1.5rem; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-text-muted); }
 
         @media (max-width: 1200px) { .partners-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
         @media (max-width: 900px)  { .partners-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; } }
         @media (max-width: 768px) {
-            .partners-count { margin: -0.75rem 0 1.25rem; }
+            .partners-count { margin: 0 0 1rem; }
             .partners-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
             .partner-logo { padding: 1rem; }
             .partner-monogram { width: 52px; height: 52px; font-size: 1.1rem; border-radius: 13px; }
@@ -47,8 +47,6 @@
 
     <section class="refs">
         <div class="container">
-            @include('references._tabs')
-
             @if($partners->isEmpty())
                 <div class="refs-empty reveal">
                     <i class="fas fa-building"></i>
