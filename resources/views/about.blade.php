@@ -30,10 +30,6 @@
         .profile-image-wrap { position: relative; border-radius: 12px; overflow: hidden; box-shadow: 0 20px 40px rgba(15, 23, 42, 0.08); border: 1px solid var(--color-border); }
         .profile-image { width: 100%; height: auto; display: block; filter: saturate(0.95); transition: var(--transition-slow); }
         .profile-image-wrap:hover .profile-image { transform: scale(1.03); }
-        .profile-stats-overlay { position: absolute; bottom: 1.25rem; left: 1.25rem; right: 1.25rem; background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 8px; padding: 1rem; display: flex; justify-content: space-around; gap: 0.5rem; }
-        .profile-stat { text-align: center; }
-        .profile-stat-num { font-family: var(--font-heading); font-size: 1.5rem; font-weight: 800; color: var(--color-teal); line-height: 1; margin-bottom: 0.25rem; }
-        .profile-stat-lbl { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-text-muted); font-weight: 600; }
 
         /* Team Section */
         .team { padding: 8rem 0; background: var(--color-black); }
@@ -58,9 +54,6 @@
         @media (max-width: 768px) {
             .values-grid { grid-template-columns: 1fr; }
             .team-grid { grid-template-columns: 1fr; }
-            .profile-stats-overlay { flex-direction: column; gap: 1rem; align-items: center; position: static; background: var(--color-surface-2); margin-top: 1.5rem; }
-            .profile-stat { width: 100%; }
-            .profile-stat-border { border-left: none !important; border-right: none !important; border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); padding: 0.75rem 0 !important; }
         }
     </style>
 @endsection
@@ -90,20 +83,6 @@
                 </div>
                 <div class="profile-image-wrap reveal reveal-delay-1">
                     <img class="profile-image" src="{{ asset('assets/profile_visual.png') }}" alt="BECS Engineering & Contracting Services">
-                    <div class="profile-stats-overlay">
-                        <div class="profile-stat">
-                            <div class="profile-stat-num">15+</div>
-                            <div class="profile-stat-lbl">Years Experience</div>
-                        </div>
-                        <div class="profile-stat profile-stat-border" style="border-left: 1px solid var(--color-border); border-right: 1px solid var(--color-border); padding: 0 1.5rem;">
-                            <div class="profile-stat-num">150+</div>
-                            <div class="profile-stat-lbl">Projects Done</div>
-                        </div>
-                        <div class="profile-stat">
-                            <div class="profile-stat-num">100%</div>
-                            <div class="profile-stat-lbl">Client Focus</div>
-                        </div>
-                    </div>
                 </div>
             </div>
         </div>

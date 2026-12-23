@@ -23,10 +23,6 @@
         .hero-subtitle { font-size: 1.1rem; color: var(--color-text-secondary); max-width: 540px; line-height: 1.75; margin-bottom: 2.5rem; animation: fadeSlideUp 0.8s 0.2s ease both; }
         .hero-actions { display: flex; align-items: center; gap: 1rem; margin-bottom: 4rem; animation: fadeSlideUp 0.8s 0.3s ease both; flex-wrap: wrap; }
 
-        .hero-stats { display: flex; align-items: center; gap: 3rem; padding-top: 3rem; border-top: 1px solid var(--color-border); animation: fadeSlideUp 0.8s 0.4s ease both; flex-wrap: wrap; }
-        .hero-stat-value { font-family: var(--font-heading); font-size: 2.5rem; font-weight: 800; line-height: 1; margin-bottom: 0.25rem; }
-        .hero-stat-value span { color: var(--color-teal-light); }
-        .hero-stat-label { font-size: 0.78rem; color: var(--color-text-muted); letter-spacing: 0.05em; text-transform: uppercase; }
 
         .scroll-indicator { position: absolute; bottom: 2.5rem; right: 2.5rem; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 0.5rem; animation: fadeSlideUp 1s 1s ease both; }
         .scroll-indicator span { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--color-text-muted); writing-mode: vertical-rl; }
@@ -39,9 +35,6 @@
 
         .about-image-wrap { position: relative; }
         .about-image-main { width: 100%; height: 500px; object-fit: cover; border-radius: 8px; }
-        .about-image-badge { position: absolute; bottom: -2rem; right: -2rem; background: var(--color-teal); color: white; padding: 1.75rem; border-radius: 8px; text-align: center; }
-        .about-image-badge-num { font-family: var(--font-heading); font-size: 2.75rem; font-weight: 800; line-height: 1; display: block; }
-        .about-image-badge-txt { font-size: 0.72rem; opacity: 0.85; letter-spacing: 0.05em; text-transform: uppercase; }
 
         .about-content h2 { font-family: var(--font-heading); font-size: clamp(2rem, 3.5vw, 2.75rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; margin-bottom: 1.5rem; }
         .about-content p { color: var(--color-text-secondary); line-height: 1.8; margin-bottom: 1rem; }
@@ -116,14 +109,6 @@
 
         .capabilities-visual { position: relative; }
         .cap-image { width: 100%; height: 540px; object-fit: cover; border-radius: 12px; filter: brightness(0.75); }
-        .cap-overlay-card { position: absolute; top: 2rem; left: -2.5rem; background: rgba(8,8,8,0.92); border: 1px solid var(--color-border-teal); backdrop-filter: blur(20px); border-radius: 12px; padding: 1.5rem; min-width: 220px; }
-        .cap-overlay-title { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-teal-light); margin-bottom: 1rem; font-weight: 600; }
-        .cap-stat { margin-bottom: 1rem; }
-        .cap-stat-bar-wrap { height: 3px; background: rgba(255,255,255,0.1); border-radius: 2px; margin-top: 0.4rem; }
-        .cap-stat-bar { height: 100%; background: linear-gradient(90deg, var(--color-teal-dark), var(--color-teal-light)); border-radius: 2px; }
-        .cap-stat-label { display: flex; justify-content: space-between; font-size: 0.78rem; }
-        .cap-stat-label span:first-child { color: var(--color-text-secondary); }
-        .cap-stat-label span:last-child { color: var(--color-teal-light); font-weight: 600; }
 
         /* ===== WHY US ===== */
         .why-us { padding: 8rem 0; background: var(--color-surface); position: relative; overflow: hidden; }
@@ -146,14 +131,11 @@
 
         @media (max-width: 1024px) {
             .about-grid, .capabilities-grid { grid-template-columns: 1fr; gap: 3rem; }
-            .about-image-badge { bottom: -1rem; right: -1rem; }
             .services-grid { grid-template-columns: 1fr 1fr; }
             .why-grid { grid-template-columns: 1fr 1fr; }
-            .cap-overlay-card { left: 0; }
             .projects-grid { grid-template-columns: 1fr 1fr; }
         }
         @media (max-width: 768px) {
-            .hero-stats { gap: 1.5rem; }
             .services-grid { grid-template-columns: 1fr; }
             .projects { padding: 5rem 0; }
             .projects-grid { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; max-width: 480px; margin: 0 auto; }
@@ -190,25 +172,6 @@
                 </a>
                 <a href="{{ url('/services') }}" class="btn-outline" id="hero-cta-services">Our Services</a>
             </div>
-
-            <!-- <div class="hero-stats" id="hero-stats">
-                <div class="hero-stat" id="stat-1">
-                    <div class="hero-stat-value">15<span>+</span></div>
-                    <div class="hero-stat-label">Years of Experience</div>
-                </div>
-                <div class="hero-stat" id="stat-2">
-                    <div class="hero-stat-value">200<span>+</span></div>
-                    <div class="hero-stat-label">Projects Completed</div>
-                </div>
-                <div class="hero-stat" id="stat-3">
-                    <div class="hero-stat-value">50<span>+</span></div>
-                    <div class="hero-stat-label">Expert Engineers</div>
-                </div>
-                <div class="hero-stat" id="stat-4">
-                    <div class="hero-stat-value">12<span>+</span></div>
-                    <div class="hero-stat-label">Countries Served</div>
-                </div>
-            </div> -->
         </div>
 
         <div class="scroll-indicator" aria-hidden="true">
@@ -241,17 +204,13 @@
             <div class="about-grid">
                 <div class="about-image-wrap reveal" id="about-img-wrap">
                     <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&auto=format&fit=crop&q=80" alt="BECS engineering team at work" class="about-image-main" id="about-main-img">
-                    <div class="about-image-badge" id="about-badge">
-                        <span class="about-image-badge-num">15+</span>
-                        <span class="about-image-badge-txt">Years<br>of Excellence</span>
-                    </div>
                 </div>
 
                 <div class="about-content" id="about-content">
                     <div class="section-tag reveal" id="about-tag">About BECS</div>
                     <h2 class="reveal reveal-delay-1" id="about-heading">Built on Precision,<br>Driven by Innovation</h2>
                     <p class="reveal reveal-delay-2" id="about-p1">
-                        BECS — Bureau of Engineering & Contracting Services — is a leading Lebanese engineering and construction firm with over 15 years of proven excellence. We combine deep technical expertise with cutting-edge technology to deliver outstanding results.
+                        BECS — Bureau of Engineering & Contracting Services — is an engineering and construction firm providing project design, management, and execution. We combine technical expertise with modern tools to deliver practical, client-focused results.
                     </p>
                     <p class="reveal reveal-delay-2" id="about-p2">
                         From BIM-driven project delivery to GIS-based spatial intelligence and high-quality finishing works, we bring holistic engineering solutions to every project we undertake.
@@ -260,7 +219,7 @@
                     <div class="about-features reveal reveal-delay-3" id="about-features">
                         <div class="about-feature" id="af-1">
                             <div class="about-feature-icon"><i class="fas fa-check"></i></div>
-                            <span class="about-feature-text">ISO-certified processes</span>
+                            <span class="about-feature-text">Design, management & execution</span>
                         </div>
                         <div class="about-feature" id="af-2">
                             <div class="about-feature-icon"><i class="fas fa-check"></i></div>
@@ -268,7 +227,7 @@
                         </div>
                         <div class="about-feature" id="af-3">
                             <div class="about-feature-icon"><i class="fas fa-check"></i></div>
-                            <span class="about-feature-text">200+ completed projects</span>
+                            <span class="about-feature-text">Hands-on site supervision</span>
                         </div>
                         <div class="about-feature" id="af-4">
                             <div class="about-feature-icon"><i class="fas fa-check"></i></div>
@@ -387,21 +346,6 @@
 
                 <div class="capabilities-visual reveal reveal-delay-2" id="cap-visual">
                     <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800&auto=format&fit=crop&q=80" alt="Engineering team collaborating on BIM model" class="cap-image" id="cap-img">
-                    <div class="cap-overlay-card" id="cap-overlay-card">
-                        <div class="cap-overlay-title">Project Excellence Rate</div>
-                        <div class="cap-stat" id="cap-stat-1">
-                            <div class="cap-stat-label"><span>On-Time Delivery</span><span>97%</span></div>
-                            <div class="cap-stat-bar-wrap"><div class="cap-stat-bar" style="width:97%"></div></div>
-                        </div>
-                        <div class="cap-stat" id="cap-stat-2">
-                            <div class="cap-stat-label"><span>Client Satisfaction</span><span>99%</span></div>
-                            <div class="cap-stat-bar-wrap"><div class="cap-stat-bar" style="width:99%"></div></div>
-                        </div>
-                        <div class="cap-stat" id="cap-stat-3">
-                            <div class="cap-stat-label"><span>Budget Adherence</span><span>94%</span></div>
-                            <div class="cap-stat-bar-wrap"><div class="cap-stat-bar" style="width:94%"></div></div>
-                        </div>
-                    </div>
                 </div>
             </div>
         </div>
@@ -420,7 +364,7 @@
                 <div class="why-card" id="why-1-excellence">
                     <div class="why-icon"><i class="fas fa-medal"></i></div>
                     <h3>Proven Excellence</h3>
-                    <p>Over 15 years and 200+ successfully delivered projects across Lebanon and the MENA region. Our track record speaks for itself.</p>
+                    <p>A portfolio of delivered projects across Lebanon and the region — browse our work and see the results for yourself.</p>
                 </div>
                 <div class="why-card" id="why-2-tech">
                     <div class="why-icon"><i class="fas fa-microchip"></i></div>
@@ -430,12 +374,12 @@
                 <div class="why-card" id="why-3-team">
                     <div class="why-icon"><i class="fas fa-users-cog"></i></div>
                     <h3>Expert Team</h3>
-                    <p>50+ licensed engineers, architects, and specialists dedicated to delivering results with uncompromising quality and precision.</p>
+                    <p>Licensed engineers, architects, and specialists dedicated to delivering results with uncompromising quality and precision.</p>
                 </div>
                 <div class="why-card" id="why-4-client">
                     <div class="why-icon"><i class="fas fa-handshake"></i></div>
                     <h3>Client-Centric</h3>
-                    <p>We build lasting partnerships, not just projects. Our 99% client satisfaction rate reflects our commitment to your vision.</p>
+                    <p>We build lasting partnerships, not just projects. Clear communication and transparent reporting at every stage reflect our commitment to your vision.</p>
                 </div>
             </div>
         </div>
@@ -461,38 +405,3 @@
     </section>
 @endsection
 
-@section('scripts')
-    <script>
-        // Animated counter for hero stats
-        function animateCounter(el, target, duration = 1500) {
-            let start = 0;
-            const step = Math.ceil(target / (duration / 16));
-            const timer = setInterval(() => {
-                start += step;
-                if (start >= target) {
-                    start = target;
-                    clearInterval(timer);
-                }
-                el.querySelector('.hero-stat-value').innerHTML = start + '<span>+</span>';
-            }, 16);
-        }
-
-        const heroObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const stats = [
-                        { el: document.getElementById('stat-1'), val: 15 },
-                        { el: document.getElementById('stat-2'), val: 200 },
-                        { el: document.getElementById('stat-3'), val: 50 },
-                        { el: document.getElementById('stat-4'), val: 12 }
-                    ];
-                    stats.forEach(({ el, val }) => animateCounter(el, val));
-                    heroObserver.disconnect();
-                }
-            });
-        }, { threshold: 0.5 });
-
-        const heroStats = document.getElementById('hero-stats');
-        if (heroStats) heroObserver.observe(heroStats);
-    </script>
-@endsection

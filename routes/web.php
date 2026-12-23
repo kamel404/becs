@@ -49,6 +49,89 @@ Route::get('/projects/{slug}', function ($slug) {
     return view('project-detail', compact('project'));
 });
 
+// Gallery — published images in the order set in the admin panel
+Route::get('/gallery', function () {
+    $items = \App\Models\GalleryItem::published()->ordered()->get();
+
+    return view('gallery', compact('items'));
+});
+
+// References — clients, consultants, qualifications
+Route::redirect('/references', '/references/clients');
+
+Route::get('/references/{type}', function (string $type) {
+    $pages = [
+        'clients' => [
+            'type'  => 'client',
+            'noun'  => 'client',
+            'title' => 'Trusted by<br><span>Our Clients.</span>',
+            'intro' => 'Owners, developers, and businesses we have designed, managed, and built for.',
+        ],
+        'consultants' => [
+            'type'  => 'consultant',
+            'noun'  => 'consultant',
+            'title' => 'Working with<br><span>Our Consultants.</span>',
+            'intro' => 'Architects and engineering firms we have collaborated with on site.',
+        ],
+    ];
+    abort_unless(isset($pages[$type]), 404);
+
+    $page     = $pages[$type];
+    $partners = \App\Models\Partner::published()->where('type', $page['type'])->ordered()->get();
+
+    return view('references.partners', [
+        'partners' => $partners,
+        'heading'  => ucfirst($type),
+        'title'    => $page['title'],
+        'intro'    => $page['intro'],
+        'noun'     => $page['noun'],
+    ]);
+})->whereIn('type', ['clients', 'consultants']);
+
+Route::get('/references/qualifications', function () {
+    $qualifications = \App\Models\Qualification::published()->ordered()->get();
+
+    return view('references.qualifications', compact('qualifications'));
+});
+
+// References — clients, consultants, qualifications
+Route::redirect('/references', '/references/clients');
+
+Route::get('/references/{type}', function (string $type) {
+    $pages = [
+        'clients' => [
+            'type'  => 'client',
+            'noun'  => 'client',
+            'title' => 'Trusted by<br><span>Our Clients.</span>',
+            'intro' => 'Owners, developers, and businesses we have designed, managed, and built for.',
+        ],
+        'consultants' => [
+            'type'  => 'consultant',
+            'noun'  => 'consultant',
+            'title' => 'Working with<br><span>Our Consultants.</span>',
+            'intro' => 'Architects and engineering firms we have collaborated with on site.',
+        ],
+    ];
+    abort_unless(isset($pages[$type]), 404);
+
+    $page     = $pages[$type];
+    $partners = \App\Models\Partner::published()->where('type', $page['type'])->ordered()->get();
+
+    return view('references.partners', [
+        'partners' => $partners,
+        'heading'  => ucfirst($type),
+        'title'    => $page['title'],
+        'intro'    => $page['intro'],
+        'noun'     => $page['noun'],
+    ]);
+})->whereIn('type', ['clients', 'consultants']);
+
+Route::get('/references/qualifications', function () {
+    $qualifications = \App\Models\Qualification::published()->ordered()->get();
+
+    return view('references.qualifications', compact('qualifications'));
+});
+
 // Contact
 Route::get('/contact', function () {
     return view('contact');

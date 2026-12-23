@@ -1,0 +1,28 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        // Clients and consultants shown under References
+        Schema::create('partners', function (Blueprint $table) {
+            $table->id();
+            $table->string('type', 20)->index(); // client | consultant
+            $table->string('name');
+            $table->string('logo')->nullable();
+            $table->string('website')->nullable();
+            $table->integer('order')->default(0);
+            $table->boolean('is_published')->default(true);
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('partners');
+    }
+};

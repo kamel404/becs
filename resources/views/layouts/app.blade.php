@@ -42,6 +42,15 @@
                 <li><a href="{{ url('/about') }}" class="nav-link {{ Request::is('about') ? 'active' : '' }}" id="nav-about">About</a></li>
                 <li><a href="{{ url('/services') }}" class="nav-link {{ Request::is('services') ? 'active' : '' }}" id="nav-services">Services</a></li>
                 <li><a href="{{ url('/projects') }}" class="nav-link {{ Request::is('projects') ? 'active' : '' }}" id="nav-projects">Projects</a></li>
+                <li class="nav-dropdown">
+                    <a href="{{ url('/references/clients') }}" class="nav-link {{ Request::is('references*') ? 'active' : '' }}" id="nav-references" aria-haspopup="true">References <i class="fas fa-chevron-down"></i></a>
+                    <div class="nav-dropdown-menu" role="menu">
+                        <a href="{{ url('/references/clients') }}" role="menuitem" class="{{ Request::is('references/clients') ? 'active' : '' }}">Clients</a>
+                        <a href="{{ url('/references/consultants') }}" role="menuitem" class="{{ Request::is('references/consultants') ? 'active' : '' }}">Consultants</a>
+                        <a href="{{ url('/references/qualifications') }}" role="menuitem" class="{{ Request::is('references/qualifications') ? 'active' : '' }}">Qualifications</a>
+                    </div>
+                </li>
+                <li><a href="{{ url('/gallery') }}" class="nav-link {{ Request::is('gallery') ? 'active' : '' }}" id="nav-gallery">Gallery</a></li>
                 <li><a href="{{ url('/contact') }}" class="nav-link {{ Request::is('contact') ? 'active' : '' }}" id="nav-contact">Contact</a></li>
             </ul>
             <a href="{{ url('/contact') }}" class="nav-cta" id="nav-cta-btn">
@@ -61,6 +70,8 @@
             Request::is('services')   => 'Services',
             Request::is('projects')   => 'Projects',
             Request::is('projects/*') => 'Projects / ' . (isset($project) ? $project->title : 'Detail'),
+            Request::is('references/*') => 'References / ' . ucfirst(Request::segment(2)),
+            Request::is('gallery')    => 'Gallery',
             Request::is('contact')    => 'Contact',
             default                   => 'Home',
         };
@@ -114,6 +125,21 @@
                 </div>
             </li>
 
+            <li class="mnav-item {{ Request::is('references*') ? 'open' : '' }}">
+                <button type="button" class="mnav-row mnav-toggle {{ Request::is('references*') ? 'active' : '' }}" aria-expanded="{{ Request::is('references*') ? 'true' : 'false' }}" id="mnav-references">
+                    References <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="mnav-sub">
+                    <a href="{{ url('/references/clients') }}">Clients</a>
+                    <a href="{{ url('/references/consultants') }}">Consultants</a>
+                    <a href="{{ url('/references/qualifications') }}">Qualifications</a>
+                </div>
+            </li>
+
+            <li class="mnav-item">
+                <a href="{{ url('/gallery') }}" class="mnav-row {{ Request::is('gallery') ? 'active' : '' }}" id="mnav-gallery">Gallery</a>
+            </li>
+
             <li class="mnav-item">
                 <a href="{{ url('/contact') }}" class="mnav-row {{ Request::is('contact') ? 'active' : '' }}" id="mnav-contact">Contact</a>
             </li>
@@ -130,11 +156,6 @@
                 <div class="footer-brand" id="footer-brand">
                     <img src="{{ asset('assets/becs-logo.png') }}" alt="BECS Logo" id="footer-logo">
                     <p>Bureau of Engineering & Contracting Services — delivering world-class engineering and construction solutions since 2009.</p>
-                    <div class="footer-social" id="footer-social">
-                        <a href="#" aria-label="Facebook" id="social-fb"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" aria-label="Instagram" id="social-ig"><i class="fab fa-instagram"></i></a>
-                        <a href="#" aria-label="LinkedIn" id="social-li"><i class="fab fa-linkedin-in"></i></a>
-                    </div>
                 </div>
 
                 <div class="footer-col" id="footer-nav-col">
@@ -144,6 +165,8 @@
                         <a href="{{ url('/about') }}" id="flink-about">About Us</a>
                         <a href="{{ url('/services') }}" id="flink-services">Services</a>
                         <a href="{{ url('/projects') }}" id="flink-projects">Projects</a>
+                        <a href="{{ url('/references/clients') }}" id="flink-references">References</a>
+                        <a href="{{ url('/gallery') }}" id="flink-gallery">Gallery</a>
                         <a href="{{ url('/contact') }}" id="flink-contact">Contact</a>
                     </div>
                 </div>

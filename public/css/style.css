@@ -376,6 +376,71 @@ ul {
     width: 60%;
 }
 
+/* Desktop dropdown (References) */
+.nav-dropdown {
+    position: relative;
+}
+
+.nav-dropdown > .nav-link i {
+    font-size: 0.6rem;
+    margin-left: 0.25rem;
+    transition: transform 0.25s ease;
+}
+
+.nav-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 0.6rem);
+    left: 50%;
+    min-width: 180px;
+    padding: 0.5rem;
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    box-shadow: 0 18px 50px rgba(15, 23, 42, 0.12);
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 6px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+
+/* Invisible bridge so the menu stays open while the pointer moves down to it */
+.nav-dropdown-menu::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -0.75rem;
+    height: 0.75rem;
+}
+
+.nav-dropdown:hover .nav-dropdown-menu,
+.nav-dropdown:focus-within .nav-dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+.nav-dropdown:hover > .nav-link i,
+.nav-dropdown:focus-within > .nav-link i {
+    transform: rotate(180deg);
+}
+
+.nav-dropdown-menu a {
+    display: block;
+    padding: 0.65rem 0.85rem;
+    border-radius: 6px;
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    transition: var(--transition);
+}
+
+.nav-dropdown-menu a:hover,
+.nav-dropdown-menu a.active {
+    background: var(--color-teal-glow);
+    color: var(--color-teal-dark);
+}
+
 .nav-cta {
     display: inline-flex;
     align-items: center;
@@ -629,29 +694,6 @@ section[id] {
     margin-bottom: 1.5rem;
 }
 
-.footer-social {
-    display: flex;
-    gap: 0.75rem;
-}
-
-.footer-social a {
-    width: 36px;
-    height: 36px;
-    border: 1px solid var(--color-border);
-    border-radius: 6px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--color-text-secondary);
-    font-size: 0.875rem;
-    transition: var(--transition);
-}
-
-.footer-social a:hover {
-    border-color: var(--color-teal);
-    color: var(--color-teal-light);
-}
-
 .footer-col h4 {
     font-size: 0.8rem;
     font-weight: 700;
@@ -773,8 +815,7 @@ section[id] {
     }
 }
 
-@media (max-width: 768px) {
-
+@media (max-width: 1100px) {
     .nav-menu,
     .nav-cta {
         display: none;
@@ -783,6 +824,9 @@ section[id] {
     .nav-hamburger {
         display: flex;
     }
+}
+
+@media (max-width: 768px) {
 
     .footer-grid {
         grid-template-columns: 1fr;
